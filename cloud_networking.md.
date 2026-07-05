@@ -1,0 +1,327 @@
+# Cloud Computing Models and Network Infrastructure
+
+# Task 4.1 – OSI Model and Protocol Mapping
+
+## 4.1(a)
+
+**Scenario:** A student's browser sends an HTTP request to the SARS server.
+
+- **OSI Layer:** Application Layer (Layer 7)
+- **Protocol:** HTTP (Hypertext Transfer Protocol)
+- **Explanation:** HTTP enables communication between the student's browser and the SARS web server by sending and receiving web requests and responses.
+
+---
+
+## 4.1(b)
+
+**Scenario:** The SARS server's NIC detects a corrupted frame during reception and discards it.
+
+- **OSI Layer:** Data Link Layer (Layer 2)
+- **Technology:** Ethernet (Frame Check Sequence - FCS/CRC)
+- **Explanation:** The Network Interface Card (NIC) verifies the frame using the Frame Check Sequence (FCS). If an error is detected, the corrupted frame is discarded.
+
+---
+
+## 4.1(c)
+
+**Scenario:** The TCP three-way handshake is completed before any application data is sent.
+
+- **OSI Layer:** Transport Layer (Layer 4)
+- **Protocol:** TCP (Transmission Control Protocol)
+- **Explanation:** TCP establishes a reliable connection between the browser and the server using the SYN, SYN-ACK, and ACK handshake before data transmission begins.
+
+---
+
+## 4.1(d)
+
+**Scenario:** The university's router forwards a packet toward the SARS server.
+
+- **OSI Layer:** Network Layer (Layer 3)
+- **Protocol:** Internet Protocol (IP)
+- **Explanation:** The router examines the destination IP address and forwards the packet to the next appropriate network until it reaches the SARS server.
+
+---
+
+# Task 4.2 – TCP vs UDP Selection
+
+## 4.2(a)
+
+**Scenario:** SARS transmits student marks records from the application server to the database server.
+
+**Protocol:** TCP
+
+### Justification
+
+TCP guarantees reliable, ordered, and error-free delivery of data. Student marks are sensitive and must not be lost, duplicated, or received out of order, making TCP the appropriate choice.
+
+---
+
+## 4.2(b)
+
+**Scenario:** Live video streaming of a guest lecture.
+
+**Protocol:** UDP
+
+### Justification
+
+UDP provides low latency because it does not retransmit lost packets or require acknowledgements. For live video, occasional packet loss is preferable to delays caused by retransmissions, making TCP unsuitable for real-time streaming.
+
+---
+
+# Task 4.3 – Cloud Deployment and Service Model Selection
+
+## 4.3(a) Cloud Deployment Model
+
+### Use Case A
+
+**Financial Payroll System**
+
+**Deployment Model:** Private Cloud
+
+**Justification:**
+
+A private cloud provides dedicated infrastructure with greater control over security, compliance, and data residency. This is suitable for storing sensitive employee salary information.
+
+---
+
+### Use Case B
+
+**Research Simulation Project**
+
+**Deployment Model:** Public Cloud
+
+**Justification:**
+
+The research team requires temporary high-performance computing resources for only six weeks. A public cloud allows on-demand provisioning without purchasing expensive hardware.
+
+---
+
+### Use Case C
+
+**Email and Document Collaboration**
+
+**Deployment Model:** Public Cloud
+
+**Justification:**
+
+Public cloud services are ideal for collaboration platforms because they are managed by the provider, easily accessible over the internet, and support large numbers of users.
+
+---
+
+## 4.3(b) Cloud Service Model
+
+### Use Case A
+
+**Service Model:** Infrastructure as a Service (IaaS)
+
+**Justification:**
+
+IaaS provides virtual machines, storage, and networking while allowing the university to manage the operating system, applications, and security controls required for payroll compliance.
+
+---
+
+### Use Case B
+
+**Service Model:** Infrastructure as a Service (IaaS)
+
+**Justification:**
+
+Researchers need temporary computing power and storage without investing in physical servers. IaaS allows them to create and remove virtual machines as required.
+
+---
+
+### Use Case C
+
+**Service Model:** Software as a Service (SaaS)
+
+**Justification:**
+
+SaaS provides ready-to-use applications such as Microsoft 365 or Google Workspace. The provider manages updates, maintenance, and infrastructure, eliminating local software installation.
+
+---
+
+## 4.3(c) Cloud Computing Challenges
+
+### Risk 1
+
+**Scenario:** Student data stored on third-party infrastructure could be accessed without authorization.
+
+**Challenge:** Security and Privacy
+
+**Mitigation:**
+
+Encrypt sensitive data both at rest and in transit, enforce multi-factor authentication, and apply strict access-control policies.
+
+---
+
+### Risk 2
+
+**Scenario:** Cloud provider outage during examination results.
+
+**Challenge:** Availability
+
+**Mitigation:**
+
+Deploy SARS across multiple availability zones or regions and implement automatic failover with regular backups to ensure service continuity.
+
+---
+
+### Risk 3
+
+**Scenario:** SARS is heavily dependent on provider-specific APIs.
+
+**Challenge:** Vendor Lock-in
+
+**Mitigation:**
+
+Use open standards, containerization (e.g., Docker), and portable APIs where possible to reduce dependence on a single cloud provider.
+
+---
+
+## 4.3(d) Encryption at Rest
+
+### Approach 1
+
+**Provider-Managed Encryption**
+
+**Security Advantage:**
+
+The cloud provider automatically manages key generation, storage, and rotation, reducing administrative effort and minimizing the chance of key mismanagement.
+
+**Operational Disadvantage:**
+
+The university has limited visibility and control over the encryption keys and must trust the provider's key management processes.
+
+---
+
+### Approach 2
+
+**Customer-Managed Encryption**
+
+**Security Advantage:**
+
+The university retains full control over encryption keys, can enforce its own access policies, and can audit key usage. The cloud provider never has access to the raw key material.
+
+**Operational Disadvantage:**
+
+The university is responsible for securely generating, storing, rotating, and backing up the keys, increasing operational complexity.
+
+---
+
+### Recommendation
+# Task 4.4 – 5G Security Evolution
+
+## 4.4(a)
+
+### Vulnerability 1 (2G)
+
+**Weak or No Mutual Authentication**
+
+In 2G networks, the mobile device authenticates to the network, but the network does not authenticate itself to the mobile device. This allows attackers to create fake base stations.
+
+**3G Improvement**
+
+3G introduced **mutual authentication**, where both the user device and the network verify each other's identity, preventing fake base stations from easily impersonating the network.
+
+---
+
+### Vulnerability 2 (2G)
+
+**Weak Encryption**
+
+2G uses older encryption algorithms (such as A5/1 and A5/2), which have known weaknesses and can be broken by attackers.
+
+**3G Improvement**
+
+3G introduced stronger encryption algorithms and improved key management, making communications significantly more secure against eavesdropping.
+
+---
+
+## 4.4(b)
+
+### Subscription Concealed Identifier (SUCI)
+
+In earlier mobile networks, the permanent subscriber identity (IMSI) could be transmitted in plaintext. Attackers using **IMSI catchers** could capture this identity, track users, or impersonate legitimate network equipment.
+
+5G replaces the plaintext IMSI with the **Subscription Concealed Identifier (SUCI)**, which encrypts or conceals the subscriber's permanent identity before transmission.
+
+**Attack Prevented:** **IMSI Catcher Attack**
+
+By hiding the permanent subscriber identity, SUCI prevents attackers from capturing and tracking users through fake base stations.
+
+---
+
+## 4.4(c)
+
+### Four Architectural Pillars of 5G
+
+### 1. Enhanced Mobile Broadband (eMBB)
+
+Provides extremely high data speeds and increased bandwidth for applications such as HD video streaming, virtual reality, and online learning.
+
+---
+
+### 2. Ultra-Reliable Low-Latency Communications (URLLC)
+
+Provides highly reliable communication with very low latency for applications such as autonomous vehicles, remote surgery, and industrial automation.
+
+---
+
+### 3. Massive Machine-Type Communications (mMTC)
+
+Supports communication between millions of IoT devices, such as sensors, smart meters, and connected campus infrastructure.
+
+---
+
+### 4. Network Slicing
+
+Creates multiple virtual networks on the same physical 5G infrastructure, allowing each slice to be optimized for different applications or services with different performance and security requirements.
+
+---
+
+# Task 4.5 – Network Operating System (NOS)
+
+## 4.5(a)
+
+### Recommendation
+
+The university should deploy a **Client-Server Network Operating System (NOS).**
+
+### Justification
+
+A client-server NOS provides **centralized authentication**, allowing users to log in with one account from any device on the network. It also supports **centralized management of file sharing, user accounts, and role-based access policies**, making it suitable for a campus with 2,000 devices across 15 buildings.
+
+A peer-to-peer NOS is designed for small networks where each computer manages its own resources. It does not scale well and becomes difficult to manage in large organizations.
+
+---
+
+## 4.5(b)
+
+### Security Feature
+
+**Centralized Authentication using Directory Services (e.g., Active Directory or LDAP).**
+
+### Why It Matters
+
+Centralized authentication allows administrators to manage user accounts, passwords, and permissions from a single location. This ensures consistent security policies, simplifies account management, and allows immediate disabling of compromised accounts across all 2,000 devices, which is not practical in a peer-to-peer network.
+
+---
+
+# Conclusion
+
+The recommended network and cloud design for SARS includes:
+
+- TCP for reliable transfer of student records.
+- UDP for real-time video streaming.
+- Private cloud for sensitive payroll systems.
+- Public cloud with SaaS for collaboration platforms.
+- Customer-managed encryption for student academic records.
+- 5G security features such as SUCI, mutual authentication, and stronger encryption.
+- A Client-Server Network Operating System with centralized authentication and management.
+
+These recommendations provide improved security, scalability, reliability, and efficient management for the university's network and cloud infrastructure.
+
+
+
+
+**Customer-Managed Encryption** is recommended for SARS because academic records are highly sensitive and must remain confidential and trustworthy. Controlling the encryption keys enables the university to meet strict security, compliance, and auditing requirements while ensuring that only authorized university personnel can authorize decryption.
